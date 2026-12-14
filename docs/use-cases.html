@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What can you do with embeddings? Four jobs for Hexagon Mesh</title>
+<meta name="description" content="Search, SEO related-page links, product catalogs and research: what each job needs, how to prepare your file, and how much space the vectors take. Phones do not replace data centers.">
+<link rel="canonical" href="https://mikebains41-debug.github.io/hexagon-mesh-app/use-cases.html">
+<style>
+  :root {
+    --mist:#EEF3F1; --paper:#F8FAF9; --ink:#14213D; --slate:#5B6B7F; --teal:#0B7373; --lattice:#C9D6D2;
+    --sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --mist:#0F1726; --paper:#152033; --ink:#E7EEF0; --slate:#9AA9BA; --teal:#2DD4BF; --lattice:#2A3A52; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--mist); color:var(--ink); font:400 1.0625rem/1.6 var(--sans);
+    padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0); }
+  a { color:var(--teal); text-underline-offset:.18em; }
+  :focus-visible { outline:3px solid var(--teal); outline-offset:3px; border-radius:2px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 1.5rem; }
+  .brand { display:flex; align-items:center; gap:.6rem; font-weight:600; padding-top:1.5rem; }
+  .brand svg { width:28px; height:28px; }
+  h1 { font-size:clamp(1.9rem,5vw,3rem); line-height:1.1; letter-spacing:-.03em; margin:1.5rem 0 1rem; max-width:20ch; }
+  h2 { font-size:clamp(1.4rem,3vw,2rem); line-height:1.15; margin:0 0 1rem; max-width:24ch; }
+  p { max-width:64ch; margin:0 0 1rem; }
+  .muted { color:var(--slate); }
+  main section { padding:2.5rem 0; border-top:1px solid var(--lattice); }
+  .callout { border-left:4px solid var(--teal); padding:.2rem 0 .2rem 1rem; margin:1rem 0; max-width:64ch; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:30rem; background:var(--paper); border:1px solid var(--lattice); }
+  th, td { text-align:left; padding:.6rem .8rem; border-bottom:1px solid var(--lattice); vertical-align:top; }
+  th { font-weight:600; }
+  td.num, th.num { text-align:right; white-space:nowrap; font-family:var(--mono); font-size:.95rem; }
+  .grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); }
+  .card { background:var(--paper); border:1px solid var(--lattice); border-radius:10px; padding:1rem 1.1rem; }
+  .card h3 { margin:0 0 .5rem; font-size:1.15rem; }
+  .card p { margin:0 0 .6rem; }
+  .tag { font-size:.8rem; font-weight:600; color:var(--teal); border:1px solid var(--teal); border-radius:999px; padding:0 .5rem; white-space:nowrap; }
+  form { display:grid; gap:.9rem; max-width:26rem; }
+  label { display:grid; gap:.35rem; font-weight:500; }
+  input { font:inherit; color:var(--ink); background:var(--paper); border:1.5px solid var(--lattice); border-radius:10px; padding:.7rem .85rem; width:100%; }
+  input:focus { border-color:var(--teal); outline:none; box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent); }
+  .result { font-weight:600; min-height:3rem; }
+  ol { padding-left:1.2rem; max-width:60ch; }
+  li { margin-bottom:.4rem; }
+  footer { border-top:1px solid var(--lattice); padding:2rem 0 3rem; color:var(--slate); font-size:.95rem; }
+  footer p { margin:0 0 .35rem; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="3.5" fill="#2DD4BF"/></svg> Hexagon Mesh</div>
+  <h1>What can you do with embeddings?</h1>
+  <p class="muted">An embedding turns a piece of text into 384 numbers. Texts with similar meaning get similar numbers, so a computer can find them by closeness instead of by exact words. This page walks through four common jobs for a large pile of public English text, and how to get your file ready.</p>
+  <p class="callout"><strong>Phones do not replace data centers.</strong> Hexagon Mesh is a low-cost option for large, patient batches of public text. It makes the vectors; it is not a search engine, and it does not answer queries live. The public API is not live yet; see the access note at the bottom.</p>
+</div></header>
+<main>
+<section><div class="wrap">
+  <h2>Four jobs</h2>
+  <div class="grid">
+    <div class="card"><h3>Search</h3>
+      <p>Embed every document or passage once. Later, embed the visitor's question and look for the closest vectors in your own search tool.</p>
+      <p class="muted">Measured: 64.5 nDCG@10 on the SciFact benchmark (300 questions, 5,183 science abstracts), matching the published score for all-MiniLM-L6-v2 <span class="tag">real network</span></p>
+      <p class="muted">The overnight batch makes the vectors. The live question each visitor types must be embedded by you, somewhere fast.</p></div>
+    <div class="card"><h3>SEO related pages</h3>
+      <p>Embed the pages of your own site, then link each page to the pages whose vectors are closest to it. Good for "you might also read" blocks and for finding pages that say nearly the same thing.</p>
+      <p class="muted">Only public pages. Texts are cut off at 256 tokens, so embed a page in pieces or embed its title and summary.</p></div>
+    <div class="card"><h3>Product catalogs</h3>
+      <p>Embed public product descriptions to find similar products, group near-duplicates, or power "more like this".</p>
+      <p class="muted">Do not include prices, stock levels, customer reviews that name people, or anything personal.</p></div>
+    <div class="card"><h3>Research</h3>
+      <p>Embed abstracts or papers to cluster them, find the nearest neighbours of a paper, or build a map of a field.</p>
+      <p class="muted">Measured: 3,225,386 arXiv abstracts in 18 hours 37 minutes <span class="tag">real network</span> <a href="https://huggingface.co/datasets/Hexagonmesh/arxiv-abstracts-on-phones">Public dataset</a></p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Get your file ready</h2>
+  <ol>
+    <li><strong>Public and non-personal only.</strong> Remove names, emails, customer records and anything internal. Client data is deleted after 7 days.</li>
+    <li><strong>English only.</strong> The model, all-MiniLM-L6-v2, is English only.</li>
+    <li><strong>One text per row.</strong> The file tool takes a text, CSV, or JSON lines file and gives back an embeddings file.</li>
+    <li><strong>Keep each text short.</strong> Anything past 256 tokens is cut off. Split long pages or articles into passages first. The Simple English Wikipedia run did this: 278,882 articles became 644,083 passages.</li>
+    <li><strong>Keep an ID with every text.</strong> Embeddings come back in your original order, but your own ID (a URL or product code) makes it easy to join the vectors back to your pages.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How much room will the vectors take?</h2>
+  <p>Each text becomes 384 numbers. If you store each number as a 32-bit decimal (4 bytes), one vector takes 384 &times; 4 = 1,536 bytes. This is arithmetic, not a measurement, and your storage tool may compress or store them differently.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Number of texts</th><th class="num">Vector storage at 4 bytes per number</th></tr></thead>
+    <tbody>
+      <tr><td>100,000</td><td class="num">about 154 MB</td></tr>
+      <tr><td>644,083 (the Simple Wikipedia passages)</td><td class="num">about 0.99 GB</td></tr>
+      <tr><td>1 million</td><td class="num">about 1.5 GB</td></tr>
+      <tr><td>10 million</td><td class="num">about 15 GB</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:1rem">Storing and searching the vectors is your own cost and is not included in the price. For the price of the embedding itself, see the <a href="cost-estimator.html">cost estimator</a>: $0.005 per million tokens, and the first 1,000,000,000 tokens every month are free.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How long will it take?</h2>
+  <p>Only two real jobs have been timed, both on the real network of three Samsung Galaxy phones with every result checked on a second phone <span class="tag">real network</span>:</p>
+  <ol>
+    <li>Simple English Wikipedia, 644,083 passages (67.9 million tokens): 3 hours 18 minutes for the latest run, and 4 hours 27 minutes for the first run in October 2026.</li>
+    <li>arXiv abstracts, 3,225,386 of them: 18 hours 37 minutes.</li>
+  </ol>
+  <p>Phones work only while charging, at 80% battery or more, on Wi-Fi and below 38 &deg;C, so a job runs overnight at best. Other sizes have not been timed, and we do not promise a finish time.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How to start</h2>
+  <p>The public API is not live yet. For now, email a link to your file to <a href="mailto:thehexamesh@gmail.com">thehexamesh@gmail.com</a> and say which of the four jobs it is for. The embeddings come back as a file. Read the <a href="is-it-right-for-you.html">plain guide</a> first to check your text is a good fit.</p>
+  <p><a href="index.html">&larr; Back to the home page</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>Hexagon Mesh is built by Manmohan Bains in Canada.</p>
+  <p><a href="https://github.com/mikebains41-debug/hexagon-mesh-app/blob/main/docs/PRIVACY.md">Privacy policy</a>. Questions: <a href="mailto:thehexamesh@gmail.com">thehexamesh@gmail.com</a></p>
+</div></footer>
+</body>
+</html>
