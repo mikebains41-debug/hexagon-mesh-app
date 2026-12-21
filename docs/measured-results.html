@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Measured results and how Hexagon Mesh checks them</title>
+<meta name="description" content="Every measured Hexagon Mesh number in one place, each labeled as a lab test or measured on the real network of three phones, and how every result is checked on two phones. Phones do not replace data centers.">
+<link rel="canonical" href="https://mikebains41-debug.github.io/hexagon-mesh-app/measured-results.html">
+<style>
+  :root {
+    --mist:#EEF3F1; --paper:#F8FAF9; --ink:#14213D; --slate:#5B6B7F; --teal:#0B7373; --lattice:#C9D6D2;
+    --sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --mist:#0F1726; --paper:#152033; --ink:#E7EEF0; --slate:#9AA9BA; --teal:#2DD4BF; --lattice:#2A3A52; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--mist); color:var(--ink); font:400 1.0625rem/1.6 var(--sans);
+    padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0); }
+  a { color:var(--teal); text-underline-offset:.18em; }
+  :focus-visible { outline:3px solid var(--teal); outline-offset:3px; border-radius:2px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 1.5rem; }
+  .brand { display:flex; align-items:center; gap:.6rem; font-weight:600; padding-top:1.5rem; }
+  .brand svg { width:28px; height:28px; }
+  h1 { font-size:clamp(1.9rem,5vw,3rem); line-height:1.1; letter-spacing:-.03em; margin:1.5rem 0 1rem; max-width:20ch; }
+  h2 { font-size:clamp(1.4rem,3vw,2rem); line-height:1.15; margin:0 0 1rem; max-width:24ch; }
+  p { max-width:64ch; margin:0 0 1rem; }
+  .muted { color:var(--slate); }
+  main section { padding:2.5rem 0; border-top:1px solid var(--lattice); }
+  .callout { border-left:4px solid var(--teal); padding:.2rem 0 .2rem 1rem; margin:1rem 0; max-width:64ch; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:0; background:var(--paper); border:1px solid var(--lattice); }
+  th, td { text-align:left; padding:.6rem .8rem; border-bottom:1px solid var(--lattice); vertical-align:top; }
+  th { font-weight:600; }
+  td.num, th.num { text-align:right; white-space:nowrap; font-family:var(--mono); font-size:.95rem; }
+  form { display:grid; gap:.9rem; max-width:26rem; }
+  label { display:grid; gap:.35rem; font-weight:500; }
+  input { font:inherit; color:var(--ink); background:var(--paper); border:1.5px solid var(--lattice); border-radius:10px; padding:.7rem .85rem; width:100%; }
+  input:focus { border-color:var(--teal); outline:none; box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent); }
+  .result { font-weight:600; min-height:3rem; }
+  ol { padding-left:1.2rem; max-width:60ch; }
+  li { margin-bottom:.4rem; }
+  footer { border-top:1px solid var(--lattice); padding:2rem 0 3rem; color:var(--slate); font-size:.95rem; }
+  footer p { margin:0 0 .35rem; }
+  .tag { font:500 .8rem var(--mono); color:var(--teal); white-space:nowrap; }
+  td:first-child { min-width:9rem; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="3.5" fill="#2DD4BF"/></svg> Hexagon Mesh</div>
+  <h1>What has actually been measured, and how results are checked</h1>
+  <p class="muted">Every number below is already on this site or on the public dataset cards. Each one is labeled as a <strong>lab test</strong> or <strong>measured on the real network</strong>, which today is a pilot of three Samsung Galaxy phones.</p>
+  <p class="callout"><strong>Phones do not replace data centers.</strong> This page is for judging whether a patient, low-cost batch of public text suits you. The public API is not live yet.</p>
+</div></header>
+<main>
+<section><div class="wrap">
+  <h2>How every result is checked</h2>
+  <ol>
+    <li>Your texts are split into small tickets of 32.</li>
+    <li>Each ticket is computed on two different phones owned by different people.</li>
+    <li>A result is kept only when both phones agree: cosine similarity of at least 0.99.</li>
+    <li>Anything that does not match runs again on other phones.</li>
+    <li>You get every embedding back in your original order.</li>
+  </ol>
+  <p>Phones work only while charging, at 80% battery or more, on Wi-Fi and below 38 &deg;C.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Measured on the real network (three phones)</h2>
+  <p class="muted">Every result in these rows was checked on a second phone.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>What</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Simple English Wikipedia, latest run<br><span class="tag">real network</span></td><td>644,083 passages from 278,882 articles (67.9 million tokens) in 3 hours 18 minutes</td></tr>
+      <tr><td>Simple English Wikipedia, first run (October 2026)<br><span class="tag">real network</span></td><td>The same text in 4 hours 27 minutes, as shown on the dataset card</td></tr>
+      <tr><td>arXiv abstracts<br><span class="tag">real network</span></td><td>3,225,386 abstracts in 18 hours 37 minutes</td></tr>
+      <tr><td>Speed<br><span class="tag">real network</span></td><td>116 passages a second with three phones, every passage checked twice</td></tr>
+      <tr><td>Search quality<br><span class="tag">real network</span></td><td>64.5 nDCG@10 on the SciFact benchmark (300 questions, 5,183 science abstracts), matching the published score for all-MiniLM-L6-v2</td></tr>
+      <tr><td>Wrong answers<br><span class="tag">real network</span></td><td>A test phone sent 1,760 deliberately wrong answers. None reached the results, and it was suspended within a second.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:1rem">The two Wikipedia times are two separate runs of the same job, so always read each time with its run. For planning a finish time, use the whole-run times above rather than the passages-a-second figure. Larger jobs have not been timed, and we do not promise a finish time for them.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Measured in the lab (one phone)</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>What</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Chip speed<br><span class="tag">lab test</span></td><td>On a Galaxy S25 Ultra with full-length texts, the phone's AI chip turns about 45,700 tokens a second into embeddings, matching a full-precision computer to 0.9992</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:1rem">A lab figure for one phone is not a promise for a network. The real-network rows above are the better guide to what a job takes.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Check it yourself</h2>
+  <p>Both datasets are public, so you can look at the vectors and test them on your own search before you send anything.</p>
+  <ul>
+    <li><a href="https://huggingface.co/datasets/Hexagonmesh/simple-wikipedia-on-phones">Simple Wikipedia on phones</a> (dataset card, Hugging Face)</li>
+    <li><a href="https://huggingface.co/datasets/Hexagonmesh/arxiv-abstracts-on-phones">arXiv abstracts on phones</a> (dataset, Hugging Face)</li>
+  </ul>
+  <h2>What these numbers do not tell you</h2>
+  <ul>
+    <li>They do not cover private data. Only public, non-personal English text can be embedded, and client data is deleted after 7 days.</li>
+    <li>They come from three phones. A bigger network has not been measured.</li>
+    <li>A data center service will be faster, and will handle private data and other models.</li>
+    <li>Price and free allowance are on the <a href="cost-estimator.html">cost estimator</a> and the home page. The <a href="is-it-right-for-you.html">plain guide</a> shows whether your text is a good fit.</li>
+  </ul>
+  <p>Questions, or a link to your file: <a href="mailto:thehexamesh@gmail.com">thehexamesh@gmail.com</a></p>
+  <p><a href="index.html">&larr; Back to the home page</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>Hexagon Mesh is built by Manmohan Bains in Canada.</p>
+  <p><a href="https://github.com/mikebains41-debug/hexagon-mesh-app/blob/main/docs/PRIVACY.md">Privacy policy</a>. Questions: <a href="mailto:thehexamesh@gmail.com">thehexamesh@gmail.com</a></p>
+</div></footer>
+</body>
+</html>
