@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Embeddings for search, SEO, product catalogs and research | Hexagon Mesh</title>
+<meta name="description" content="What a company gets back when it embeds public English text, and what it can do with it: search, related pages, product catalogs and research. Plain examples with the limits stated. Phones do not replace data centers.">
+<link rel="canonical" href="https://mikebains41-debug.github.io/hexagon-mesh-app/use-cases.html">
+<style>
+  :root {
+    --mist:#EEF3F1; --paper:#F8FAF9; --ink:#14213D; --slate:#5B6B7F; --teal:#0B7373; --lattice:#C9D6D2;
+    --sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --mist:#0F1726; --paper:#152033; --ink:#E7EEF0; --slate:#9AA9BA; --teal:#2DD4BF; --lattice:#2A3A52; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--mist); color:var(--ink); font:400 1.0625rem/1.6 var(--sans);
+    padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0); }
+  a { color:var(--teal); text-underline-offset:.18em; }
+  :focus-visible { outline:3px solid var(--teal); outline-offset:3px; border-radius:2px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 1.5rem; }
+  .brand { display:flex; align-items:center; gap:.6rem; font-weight:600; padding-top:1.5rem; }
+  .brand svg { width:28px; height:28px; }
+  h1 { font-size:clamp(1.9rem,5vw,3rem); line-height:1.1; letter-spacing:-.03em; margin:1.5rem 0 1rem; max-width:20ch; }
+  h2 { font-size:clamp(1.4rem,3vw,2rem); line-height:1.15; margin:0 0 1rem; max-width:24ch; }
+  h3 { font-size:1.15rem; margin:0 0 .6rem; }
+  p { max-width:64ch; margin:0 0 1rem; }
+  .muted { color:var(--slate); }
+  main section { padding:2.5rem 0; border-top:1px solid var(--lattice); }
+  .callout { border-left:4px solid var(--teal); padding:.2rem 0 .2rem 1rem; margin:1rem 0; max-width:64ch; }
+  .card { background:var(--paper); border:1px solid var(--lattice); border-radius:12px; padding:1.2rem 1.4rem; margin-bottom:1.25rem; max-width:44rem; }
+  .card dl { margin:0; display:grid; grid-template-columns:max-content 1fr; gap:.5rem 1.25rem; }
+  .card dt { font-weight:600; }
+  .card dd { margin:0; color:var(--slate); }
+  .tag { font:500 .8rem var(--mono); color:var(--teal); white-space:nowrap; }
+  ol, ul { padding-left:1.2rem; max-width:60ch; }
+  li { margin-bottom:.4rem; }
+  code { font-family:var(--mono); font-size:.92em; }
+  footer { border-top:1px solid var(--lattice); padding:2rem 0 3rem; color:var(--slate); font-size:.95rem; }
+  footer p { margin:0 0 .35rem; }
+  @media (max-width:600px) { .card dl { grid-template-columns:1fr; } .card dt { margin-top:.5rem; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="3.5" fill="#2DD4BF"/></svg> Hexagon Mesh</div>
+  <h1>What can you do with the embeddings?</h1>
+  <p class="muted">For a company with a large pile of public English text: what you send, what comes back, and four common uses, with the limits of each stated plainly.</p>
+  <p class="callout"><strong>Phones do not replace data centers.</strong> Hexagon Mesh is a low-cost option for large, patient batches of public text. If you need instant answers, private data, other languages or other models, use a data center service.</p>
+</div></header>
+<main>
+<section><div class="wrap">
+  <h2>What you send and what you get back</h2>
+  <ol>
+    <li><strong>You send</strong> public, non-personal English text: a text, CSV or JSON lines file, one text per row.</li>
+    <li><strong>Each text becomes 384 numbers</strong>, made by the model all-MiniLM-L6-v2. Texts are cut off at 256 tokens.</li>
+    <li><strong>Texts with similar meaning get similar numbers.</strong> That is the whole idea: you can measure how close two texts are in meaning, even when they share no words.</li>
+    <li><strong>You get an embeddings file back</strong>, in your original order. Client data is deleted after 7 days, so keep your own copy of the results.</li>
+  </ol>
+  <p class="muted">The public API is not live yet. For now, email a link to your file to <a href="mailto:thehexamesh@gmail.com">thehexamesh@gmail.com</a> and the embeddings come back as a file.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Four common uses</h2>
+
+  <div class="card">
+    <h3>1. Search by meaning</h3>
+    <dl>
+      <dt>You embed</dt><dd>Your documents, articles or help pages, once.</dd>
+      <dt>You then</dt><dd>Embed each search question yourself and return the documents whose numbers are closest. You run this step; Hexagon Mesh only makes the embeddings.</dd>
+      <dt>Evidence <span class="tag">real network</span></dt><dd>64.5 nDCG@10 on the SciFact benchmark (300 questions, 5,183 science abstracts), matching the published score for all-MiniLM-L6-v2.</dd>
+      <dt>Limit</dt><dd>Answers to a live search box need to be instant. Phones work overnight, so they suit the one-time job of embedding the archive, not each visitor's question.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3>2. Related pages and SEO work</h3>
+    <dl>
+      <dt>You embed</dt><dd>The text of the pages on your own site.</dd>
+      <dt>You then</dt><dd>For each page, list the pages with the closest numbers, to plan related-page links, or to find pages that cover almost the same thing.</dd>
+      <dt>Evidence</dt><dd>Not measured on web pages. The closest tests are the Simple Wikipedia and arXiv runs below.</dd>
+      <dt>Limit</dt><dd>Only public pages, in English. Long pages must be split into pieces of up to 256 tokens.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3>3. Product catalogs</h3>
+    <dl>
+      <dt>You embed</dt><dd>Public product titles and descriptions.</dd>
+      <dt>You then</dt><dd>Find similar products, group near-duplicates, or suggest alternatives.</dd>
+      <dt>Evidence</dt><dd>Not measured on product text. Check a sample of your own catalog first.</dd>
+      <dt>Limit</dt><dd>Descriptions must be public and English. Prices, stock and customer data should not be sent.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3>4. Research and document collections</h3>
+    <dl>
+      <dt>You embed</dt><dd>Abstracts, papers or articles.</dd>
+      <dt>You then</dt><dd>Group similar documents, map a field, or find the papers closest to a given one.</dd>
+      <dt>Evidence <span class="tag">real network</span></dt><dd>3,225,386 arXiv abstracts in 18 hours 37 minutes, and all of Simple English Wikipedia (644,083 passages from 278,882 articles, 67.9 million tokens). Both are free public datasets.</dd>
+      <dt>Limit</dt><dd>One model only, English only. Quality on your own field is something to test, not assume.</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>See real output before you decide</h2>
+  <p>Two public datasets show exactly what comes back, so you can try them in your own search or clustering code before sending anything:</p>
+  <ul>
+    <li><a href="https://huggingface.co/datasets/Hexagonmesh/simple-wikipedia-on-phones">Simple English Wikipedia on phones</a>: 644,083 passages. Three phones, every result checked on a second phone. The first run, in October 2026, took 4 hours 27 minutes (shown on the dataset card). The latest run took 3 hours 18 minutes (shown on the home page). Both were measured on the real network.</li>
+    <li><a href="https://huggingface.co/datasets/Hexagonmesh/arxiv-abstracts-on-phones">arXiv abstracts on phones</a>: 3,225,386 abstracts in 18 hours 37 minutes, measured on the real network.</li>
+  </ul>
+  <p class="muted">Every result is computed on two different phones and kept only when both agree (cosine similarity of at least 0.99). Anything that does not match runs again on other phones.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Next steps</h2>
+  <ul>
+    <li><a href="is-it-right-for-you.html">Is it right for your text?</a> A plain guide to good and poor fits.</li>
+    <li><a href="cost-estimator.html">What would it cost?</a> The price is $0.005 per million tokens, and the first 1,000,000,000 tokens every month are free.</li>
+  </ul>
+  <p><a href="index.html">&larr; Back to the home page</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>Hexagon Mesh is built by Manmohan Bains in Canada.</p>
+  <p><a href="https://github.com/mikebains41-debug/hexagon-mesh-app/blob/main/docs/PRIVACY.md">Privacy policy</a>. Questions: <a href="mailto:thehexamesh@gmail.com">thehexamesh@gmail.com</a></p>
+</div></footer>
+</body>
+</html>
